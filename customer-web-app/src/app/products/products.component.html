@@ -1,0 +1,46 @@
+<div class="container my-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0"><i class="bi bi-box-seam-fill me-2"></i>Catalogue des Produits (Inventory-Service)</h5>
+      <span class="badge bg-light text-success">{{ products.length }} produits</span>
+    </div>
+    <div class="card-body">
+      <div *ngIf="loading" class="text-center my-4">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+      </div>
+
+      <div *ngIf="!loading && !errorMessage" class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th scope="col"># ID</th>
+              <th scope="col">Désignation</th>
+              <th scope="col">Prix Unitaire</th>
+              <th scope="col">Quantité en Stock</th>
+              <th scope="col">Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of products">
+              <td><strong>{{ p.id }}</strong></td>
+              <td>{{ p.name }}</td>
+              <td><span class="badge bg-light text-dark border">{{ p.price | number:'1.2-2' }} MAD</span></td>
+              <td>{{ p.quantity }}</td>
+              <td>
+                <span class="badge" [ngClass]="p.quantity > 5 ? 'bg-success' : 'bg-warning'">
+                  {{ p.quantity > 5 ? 'En Stock' : 'Stock Faible' }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
