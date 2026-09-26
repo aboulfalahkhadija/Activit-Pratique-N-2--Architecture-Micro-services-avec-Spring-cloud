@@ -1,0 +1,50 @@
+<div class="container my-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0"><i class="bi bi-receipt me-2"></i>Factures du Client #{{ customerId }} (Billing-Service)</h5>
+      <a routerLink="/customers" class="btn btn-sm btn-light">
+        <i class="bi bi-arrow-left me-1"></i> Retour aux Clients
+      </a>
+    </div>
+    <div class="card-body">
+      <div *ngIf="loading" class="text-center my-4">
+        <div class="spinner-border text-info" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+      </div>
+
+      <div *ngIf="!loading && !errorMessage && bills.length === 0" class="alert alert-warning">
+        <i class="bi bi-info-circle me-2"></i>Aucune facture trouvée pour ce client.
+      </div>
+
+      <div *ngIf="!loading && !errorMessage && bills.length > 0" class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th scope="col"># Facture</th>
+              <th scope="col">Date de Facturation</th>
+              <th scope="col">Nombre d'Articles</th>
+              <th scope="col" class="text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let b of bills">
+              <td><strong>#{{ b.id }}</strong></td>
+              <td>{{ b.billingDate | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td><span class="badge bg-secondary">{{ b.productItems ? b.productItems.length : 0 }} articles</span></td>
+              <td class="text-center">
+                <button class="btn btn-outline-primary btn-sm" (click)="viewDetails(b.id)">
+                  <i class="bi bi-eye-fill me-1"></i> Consulter Détails
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
